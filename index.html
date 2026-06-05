@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional English Assessment — The English Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --brand:       #b5154e;
+    --brand-mid:   #d9195c;
+    --brand-light: #fce8f0;
+    --brand-dark:  #8c0f36;
+    --ink:        #414042;
+    --ink-mid:    #6b6b6d;
+    --ink-light:  #9a9a9c;
+    --surface:    #FAFAFA;
+    --white:      #FFFFFF;
+    --border:     rgba(26,26,24,0.12);
+    --border-mid: rgba(26,26,24,0.22);
+    --amber:      #0082c2;
+    --amber-bg:   #e5f3fb;
+    --blue:       #005a8a;
+    --blue-bg:    #cce8f6;
+    --purple:     #b5154e;
+    --purple-bg:  #fce8f0;
+    --serif:      'DM Serif Display', Georgia, serif;
+    --sans:       'DM Sans', system-ui, sans-serif;
+    --radius:     10px;
+    --radius-lg:  16px;
+  }
+
+  html, body {
+    font-family: var(--sans);
+    font-size: 16px;
+    background: var(--surface);
+    color: var(--ink);
+    min-height: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .shell {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+  }
+
+  /* ── HEADER ── */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2rem;
+  }
+  .brand-dot {
+    width: 8px; height: 8px;
+    background: var(--brand-mid);
+    border-radius: 50%;
+  }
+  .brand-name {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-light);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadeUp 0.3s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── PROGRESS ── */
+  .prog-wrap { margin-bottom: 2rem; }
+  .prog-track {
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    background: var(--brand-mid);
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+  .prog-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--ink-light);
+  }
+
+  /* ── QUESTION ── */
+  .q-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--brand-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 10px;
+  }
+  .q-text {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .q-sub {
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── OPTIONS ── */
+  .opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    font-family: var(--sans);
+    position: relative;
+  }
+  .opt:hover {
+    border-color: var(--border-mid);
+    background: #F7F7F7;
+    transform: translateY(-1px);
+  }
+  .opt.sel {
+    border-color: var(--brand-mid);
+    background: var(--brand-light);
+    border-width: 1.5px;
+  }
+  .opt-check {
+    position: absolute;
+    top: 14px; right: 14px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-mid);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .opt.sel .opt-check {
+    background: var(--brand-mid);
+    border-color: var(--brand-mid);
+  }
+  .opt.sel .opt-check::after {
+    content: '';
+    display: block;
+    width: 5px; height: 9px;
+    border: 2px solid white;
+    border-top: none; border-left: none;
+    transform: rotate(45deg) translate(-1px, -1px);
+  }
+  .opt-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    display: block;
+    padding-right: 28px;
+    margin-bottom: 3px;
+  }
+  .opt-sub {
+    font-size: 13px;
+    color: var(--ink-mid);
+    display: block;
+    line-height: 1.5;
+    padding-right: 28px;
+  }
+  .opt.sel .opt-title { color: var(--brand-dark); }
+  .opt.sel .opt-sub   { color: var(--brand-mid); }
+
+  /* ── INSIGHT BOX ── */
+  .insight {
+    border-left: 3px solid var(--brand-mid);
+    background: var(--brand-light);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 12px 16px;
+    margin-bottom: 1.5rem;
+    font-size: 13px;
+    color: var(--brand-dark);
+    line-height: 1.6;
+  }
+  .insight strong { color: var(--brand-dark); }
+
+  /* ── BUTTONS ── */
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 1.5rem;
+    align-items: center;
+  }
+  .btn-next {
+    background: var(--brand-mid);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    padding: 13px 28px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: var(--sans);
+    transition: background 0.15s, transform 0.1s, opacity 0.15s;
+    letter-spacing: 0.01em;
+  }
+  .btn-next:hover:not(:disabled) {
+    background: var(--brand-dark);
+    transform: translateY(-1px);
+  }
+  .btn-next:disabled { opacity: 0.3; cursor: default; transform: none; }
+  .btn-back {
+    background: transparent;
+    border: 1px solid var(--border-mid);
+    color: var(--ink-mid);
+    border-radius: var(--radius);
+    padding: 12px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: var(--sans);
+    transition: background 0.15s;
+  }
+  .btn-back:hover { background: #F0F0EC; }
+
+  /* ── INTRO ── */
+  .intro-title {
+    font-family: var(--serif);
+    font-size: 28px;
+    line-height: 1.25;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .intro-sub {
+    font-size: 15px;
+    color: var(--ink-mid);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .intro-meta {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .meta-item {
+    font-size: 13px;
+    color: var(--ink-light);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .meta-dot { width: 5px; height: 5px; background: var(--brand-mid); border-radius: 50%; }
+
+  /* ── RESULTS ── */
+  .res-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--brand-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 10px;
+  }
+  .res-title {
+    font-family: var(--serif);
+    font-size: 26px;
+    line-height: 1.25;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .res-sub {
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+  .mirror {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .mirror-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  .mirror-item {
+    font-size: 13px;
+    color: var(--ink-mid);
+    line-height: 1.6;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .mirror-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .mirror-item::before {
+    content: '';
+    width: 5px; height: 5px;
+    background: var(--brand-mid);
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .rec-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  .course-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    margin-bottom: 10px;
+  }
+  .course-card.primary {
+    border-color: var(--brand-mid);
+    border-width: 1.5px;
+  }
+  .card-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    display: inline-block;
+  }
+  .badge-rec    { background: var(--brand-light); color: var(--brand-dark); }
+  .badge-clarity { background: var(--blue-bg); color: var(--blue); }
+  .badge-voice  { background: #EEF0F2; color: #414042; }
+  .badge-authority { background: var(--brand-light); color: var(--brand-dark); }
+  .card-name {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .card-price {
+    font-size: 12px;
+    color: var(--ink-light);
+    margin-bottom: 10px;
+  }
+  .card-why {
+    font-size: 13px;
+    color: var(--ink-mid);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+  .card-cta {
+    display: inline-block;
+    background: var(--brand-mid);
+    color: white;
+    text-decoration: none;
+    border-radius: var(--radius);
+    padding: 10px 22px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: var(--sans);
+    transition: background 0.15s;
+  }
+  .card-cta:hover { background: var(--brand-dark); }
+  .card-cta-sec {
+    display: inline-block;
+    background: transparent;
+    color: var(--brand-mid);
+    text-decoration: none;
+    border: 1px solid var(--brand-mid);
+    border-radius: var(--radius);
+    padding: 9px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: var(--sans);
+    margin-left: 8px;
+    transition: background 0.15s;
+  }
+  .card-cta-sec:hover { background: var(--brand-light); }
+  .doubt-box {
+    background: #f0f8fd;
+    border: 1px solid #99ccee;
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0;
+  }
+  .doubt-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .doubt-q {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--ink-mid);
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .doubt-a {
+    font-size: 13px;
+    color: var(--ink-mid);
+    line-height: 1.65;
+  }
+  .urgency-line {
+    font-size: 13px;
+    color: var(--ink-mid);
+    line-height: 1.6;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin: 1.25rem 0;
+  }
+  .clarity-cta {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    margin-top: 1.25rem;
+    text-align: center;
+  }
+  .clarity-cta-title {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .clarity-cta-sub {
+    font-size: 13px;
+    color: var(--ink-mid);
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .clarity-cta-btn {
+    display: inline-block;
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--border-mid);
+    border-radius: var(--radius);
+    padding: 10px 22px;
+    font-size: 13px;
+    font-family: var(--sans);
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .clarity-cta-btn:hover { background: #F0F0EC; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="brand">
+    <div class="brand-dot"></div>
+    <span class="brand-name">The English Coach</span>
+  </div>
+
+  <!-- INTRO -->
+  <div id="s-intro" class="screen active">
+    <div class="intro-title">Find out exactly where your English is limiting you — and what to do about it</div>
+    <div class="intro-sub">Eight questions. Two minutes. A precise picture of where you are right now — and which programme will close the gap fastest.</div>
+    <div class="intro-meta">
+      <div class="meta-item"><div class="meta-dot"></div> 8 questions</div>
+      <div class="meta-item"><div class="meta-dot"></div> 2 minutes</div>
+      <div class="meta-item"><div class="meta-dot"></div> Personalised result</div>
+    </div>
+    <div class="insight">Most professionals who take this assessment discover the gap is smaller than they thought — and far more specific than they realised.</div>
+    <button class="btn-next" onclick="goTo('q1')">Start the assessment &rarr;</button>
+  </div>
+
+  <!-- Q1 -->
+  <div id="s-q1" class="screen">
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:12%"></div></div>
+      <div class="prog-meta"><span>Question 1 of 8</span><span>Your situation</span></div>
+    </div>
+    <div class="q-eyebrow">Your situation</div>
+    <div class="q-text">Which of these best describes where you are right now?</div>
+    <div class="q-sub">Pick the one that feels most true, even if it is not a perfect fit.</div>
+    <button class="opt" onclick="pick(this,'q1','senior')"><div class="opt-check"></div><span class="opt-title">I am in a senior or leadership role</span><span class="opt-sub">Director, manager, executive, or equivalent — I lead teams or represent my organisation externally</span></button>
+    <button class="opt" onclick="pick(this,'q1','mid')"><div class="opt-check"></div><span class="opt-title">I am a mid-level professional with growing responsibility</span><span class="opt-sub">I am progressing in my career and English plays a bigger role the more senior I become</span></button>
+    <button class="opt" onclick="pick(this,'q1','specialist')"><div class="opt-check"></div><span class="opt-title">I am a technical specialist or expert in my field</span><span class="opt-sub">Engineer, scientist, consultant, analyst — my expertise is strong but I need to communicate it clearly</span></button>
+    <button class="opt" onclick="pick(this,'q1','international')"><div class="opt-check"></div><span class="opt-title">I work in a fully international environment</span><span class="opt-sub">English is the operating language of my team, clients, or stakeholders — every single day</span></button>
+    <div class="btn-row"><button class="btn-next" id="btn-q1" disabled onclick="next('q1','q2')">Next &rarr;</button></div>
+  </div>
+
+  <!-- Q2 -->
+  <div id="s-q2" class="screen">
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:25%"></div></div>
+      <div class="prog-meta"><span>Question 2 of 8</span><span>The gap</span></div>
+    </div>
+    <div class="q-eyebrow">The gap</div>
+    <div class="q-text">When does the gap between what you know and what you say feel most costly?</div>
+    <div class="q-sub">This is the situation where English holds you back most.</div>
+    <button class="opt" onclick="pick(this,'q2','meetings')"><div class="opt-check"></div><span class="opt-title">In meetings — especially with senior or international stakeholders</span><span class="opt-sub">I hesitate, simplify my ideas, or lose my thread when I need to hold my position</span></button>
+    <button class="opt" onclick="pick(this,'q2','presenting')"><div class="opt-check"></div><span class="opt-title">When presenting or speaking in front of a group</span><span class="opt-sub">I play it safe, rush through material, or feel the room slipping away from me</span></button>
+    <button class="opt" onclick="pick(this,'q2','heard')"><div class="opt-check"></div><span class="opt-title">Being understood — people ask me to repeat myself or seem to lose focus</span><span class="opt-sub">It is not what I say, it is how it lands — delivery, rhythm, or clarity of sound</span></button>
+    <button class="opt" onclick="pick(this,'q2','realtime')"><div class="opt-check"></div><span class="opt-title">Real-time — when I need to respond quickly without preparation</span><span class="opt-sub">I am fine when I can prepare, but improvised English under pressure is where confidence goes</span></button>
+    <div class="btn-row"><button class="btn-back" onclick="goTo('q1')">Back</button><button class="btn-next" id="btn-q2" disabled onclick="next('q2','q3')">Next &rarr;</button></div>
+  </div>
+
+  <!-- Q3 -->
+  <div id="s-q3" class="screen">
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:37%"></div></div>
+      <div class="prog-meta"><span>Question 3 of 8</span><span>The inner experience</span></div>
+    </div>
+    <div class="q-eyebrow">The inner experience</div>
+    <div class="q-text">Which of these thoughts have you had — honestly?</div>
+    <div class="q-sub">Pick the one that resonates most. These are the thoughts most professionals never say out loud.</div>
+    <button class="opt" onclick="pick(this,'q3','smaller')"><div class="opt-check"></div><span class="opt-title">"I sound less capable than I am"</span><span class="opt-sub">My English makes me come across as less senior, less expert, or less authoritative than I actually am</span></button>
+    <button class="opt" onclick="pick(this,'q3','translate')"><div class="opt-check"></div><span class="opt-title">"I am always translating — and by the time I get there, the moment has passed"</span><span class="opt-sub">My first language is still running in the background, slowing everything down in real time</span></button>
+    <button class="opt" onclick="pick(this,'q3','safe')"><div class="opt-check"></div><span class="opt-title">"I play it safe — I simplify ideas to avoid struggling through them"</span><span class="opt-sub">I know what I want to say, but I edit it down to what I can say comfortably in English</span></button>
+    <button class="opt" onclick="pick(this,'q3','delivery')"><div class="opt-check"></div><span class="opt-title">"People do not always follow me — and I think it is how I sound, not what I say"</span><span class="opt-sub">Accent, rhythm, pacing — something in my delivery is creating friction I cannot quite name</span></button>
+    <div class="btn-row"><button class="btn-back" onclick="goTo('q2')">Back</button><button class="btn-next" id="btn-q3" disabled onclick="next('q3','q4')">Next &rarr;</button></div>
+  </div>
+
+  <!-- Q4 -->
+  <div id="s-q4" class="screen">
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:50%"></div></div>
+      <div class="prog-meta"><span>Question 4 of 8</span><span>Previous attempts</span></div>
+    </div>
+    <div class="q-eyebrow">Previous attempts</div>
+    <div class="q-text">Have you tried to close this gap before?</div>
+    <div class="q-sub">This shapes which approach will actually work for you — be honest.</div>
+    <button class="opt" onclick="pick(this,'q4','tried-many')"><div class="opt-check"></div><span class="opt-title">Yes — several things, and none of them moved the needle</span><span class="opt-sub">Apps, classes, conversation practice. I have invested time and it has not changed how I perform under pressure</span></button>
+    <button class="opt" onclick="pick(this,'q4','tried-some')"><div class="opt-check"></div><span class="opt-title">Yes — a couple of things, with partial results</span><span class="opt-sub">Something improved, but the specific professional situations that matter most are still difficult</span></button>
+    <button class="opt" onclick="pick(this,'q4','not-tried')"><div class="opt-check"></div><span class="opt-title">Not really — I have been managing around it</span><span class="opt-sub">I have adapted my communication style to avoid the gap rather than closing it</span></button>
+    <button class="opt" onclick="pick(this,'q4','not-sure')"><div class="opt-check"></div><span class="opt-title">I am not sure what I need — that is why I am here</span><span class="opt-sub">I know something is off but I have not been able to diagnose it precisely</span></button>
+    <div class="btn-row"><button class="btn-back" onclick="goTo('q3')">Back</button><button class="btn-next" id="btn-q4" disabled onclick="next('q4','q5')">Next &rarr;</button></div>
+  </div>
+
+  <!-- Q5 -->
+  <div id="s-q5" class="screen">
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:62%"></div></div>
+      <div class="prog-meta"><span>Question 5 of 8</span><span>The cost</span></div>
+    </div>
+    <div class="q-eyebrow">The cost</div>
+    <div class="q-text">What has this gap cost you — or is currently costing you?</div>
+    <div class="q-sub">Name it honestly. The clearer you are about the cost, the more specific your solution can be.</div>
+    <button class="opt" onclick="pick(this,'q5','influence')"><div class="opt-check"></div><span class="opt-title">Influence and visibility — I am not being seen at the level I am operating</span><span class="opt-sub">My contributions do not land the way they should. Senior stakeholders underestimate me.</span></button>
+    <button class="opt" onclick="pick(this,'q5','career')"><div class="opt-check"></div><span class="opt-title">Career progression — I believe this is affecting how I am evaluated</span><span class="opt-sub">Promotion, recognition, or being given higher-profile opportunities that go to others</span></button>
+    <button class="opt" onclick="pick(this,'q5','confidence')"><div class="opt-check"></div><span class="opt-title">Day-to-day confidence — it is exhausting to manage this every single meeting</span><span class="opt-sub">The mental load of monitoring my English takes energy away from actually doing my job well</span></button>
+    <button class="opt" onclick="pick(this,'q5','results')"><div class="opt-check"></div><span class="opt-title">Business results — deals, relationships, or outcomes I know I have left on the table</span><span class="opt-sub">Negotiations, client conversations, or stakeholder relationships that did not go as far as they should</span></button>
+    <div class="btn-row"><button class="btn-back" onclick="goTo('q4')">Back</button><button class="btn-next" id="btn-q5" disabled onclick="next('q5','q6')">Next &rarr;</button></div>
+  </div>
+
+  <!-- Q6 -->
+  <div id="s-q6" class="screen">
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:75%"></div></div>
+      <div class="prog-meta"><span>Question 6 of 8</span><span>Your goal</span></div>
+    </div>
+    <div class="q-eyebrow">Your goal</div>
+    <div class="q-text">What does success look like — in one specific moment?</div>
+    <div class="q-sub">Imagine the scenario where you know the problem is solved. What is happening?</div>
+    <button class="opt" onclick="pick(this,'q6','lead-room')"><div class="opt-check"></div><span class="opt-title">I walk into a senior meeting and I lead it — without thinking about my English once</span><span class="opt-sub">Full presence. Complete authority. The room responds to what I say, not how I say it.</span></button>
+    <button class="opt" onclick="pick(this,'q6','present')"><div class="opt-check"></div><span class="opt-title">I deliver a presentation and I know it landed — clearly, confidently, exactly as intended</span><span class="opt-sub">No playing it safe. No editing down. No walking out wondering what they thought of me.</span></button>
+    <button class="opt" onclick="pick(this,'q6','understood')"><div class="opt-check"></div><span class="opt-title">I speak and people follow me — no asking me to repeat, no confusion, no friction</span><span class="opt-sub">My delivery finally matches my message. What I say is what they hear — completely.</span></button>
+    <button class="opt" onclick="pick(this,'q6','express')"><div class="opt-check"></div><span class="opt-title">I finish a sentence in English and think: that is exactly what I meant to say</span><span class="opt-sub">The gap between what I know and what comes out closes. I stop editing myself in real time.</span></button>
+    <div class="btn-row"><button class="btn-back" onclick="goTo('q5')">Back</button><button class="btn-next" id="btn-q6" disabled onclick="next('q6','q7')">Next &rarr;</button></div>
+  </div>
+
+  <!-- Q7 -->
+  <div id="s-q7" class="screen">
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:87%"></div></div>
+      <div class="prog-meta"><span>Question 7 of 8</span><span>Your timeline</span></div>
+    </div>
+    <div class="q-eyebrow">Your timeline</div>
+    <div class="q-text">Is there a specific professional moment coming up that makes this urgent?</div>
+    <div class="q-sub">This shapes how I think about the right starting point for you.</div>
+    <button class="opt" onclick="pick(this,'q7','soon')"><div class="opt-check"></div><span class="opt-title">Yes — something important in the next 4 to 8 weeks</span><span class="opt-sub">A presentation, board meeting, negotiation, or new role that makes this urgent right now</span></button>
+    <button class="opt" onclick="pick(this,'q7','mid-term')"><div class="opt-check"></div><span class="opt-title">Yes — something in the next 3 to 6 months</span><span class="opt-sub">I have time to build properly, but I want to start now so I am fully ready when it matters</span></button>
+    <button class="opt" onclick="pick(this,'q7','ongoing')"><div class="opt-check"></div><span class="opt-title">It is ongoing — every week is an opportunity I am not fully taking</span><span class="opt-sub">There is no single event — the gap costs me something in every meeting, every week</span></button>
+    <button class="opt" onclick="pick(this,'q7','no-event')"><div class="opt-check"></div><span class="opt-title">No specific event — I just know it is time</span><span class="opt-sub">I have been managing around this for long enough. I am ready to close it properly.</span></button>
+    <div class="btn-row"><button class="btn-back" onclick="goTo('q6')">Back</button><button class="btn-next" id="btn-q7" disabled onclick="next('q7','q8')">Next &rarr;</button></div>
+  </div>
+
+  <!-- Q8 -->
+  <div id="s-q8" class="screen">
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:100%"></div></div>
+      <div class="prog-meta"><span>Question 8 of 8</span><span>One more thing</span></div>
+    </div>
+    <div class="q-eyebrow">One more thing</div>
+    <div class="q-text">What is the single biggest doubt you have about whether this will work for you?</div>
+    <div class="q-sub">This is the question most assessments skip. It is the most important one.</div>
+    <button class="opt" onclick="pick(this,'q8','too-late')"><div class="opt-check"></div><span class="opt-title">"Maybe I am too set in my ways — I have been communicating like this for years"</span><span class="opt-sub">I wonder whether communication patterns this ingrained can actually shift at this stage</span></button>
+    <button class="opt" onclick="pick(this,'q8','tried-failed')"><div class="opt-check"></div><span class="opt-title">"I have tried things before and they did not work — what makes this different?"</span><span class="opt-sub">I do not want to invest time and money and end up in the same place I started</span></button>
+    <button class="opt" onclick="pick(this,'q8','no-time')"><div class="opt-check"></div><span class="opt-title">"I do not have the time — my schedule barely allows for anything extra"</span><span class="opt-sub">Even if this works, I am not sure I can realistically commit to making it happen</span></button>
+    <button class="opt" onclick="pick(this,'q8','really-me')"><div class="opt-check"></div><span class="opt-title">"Maybe I am overstating this — perhaps the gap is not as significant as I think"</span><span class="opt-sub">I have been managing it. Maybe it is not really holding me back the way I feel it is.</span></button>
+    <div class="btn-row"><button class="btn-back" onclick="goTo('q7')">Back</button><button class="btn-next" id="btn-q8" disabled onclick="showResult()">See my results &rarr;</button></div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="s-result" class="screen"></div>
+
+</div>
+
+<script>
+  const ans = {};
+
+  function goTo(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const el = document.getElementById('s-' + id);
+    if (el) { el.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  }
+
+  function pick(el, q, val) {
+    document.querySelectorAll('#s-' + q + ' .opt').forEach(o => o.classList.remove('sel'));
+    el.classList.add('sel');
+    ans[q] = val;
+    const btn = document.getElementById('btn-' + q);
+    if (btn) btn.disabled = false;
+  }
+
+  function next(from, to) {
+    if (!ans[from]) return;
+    goTo(to);
+  }
+
+  function score() {
+    let c = 0, v = 0, a = 0;
+    if (ans.q1 === 'senior')        { a += 3; }
+    else if (ans.q1 === 'specialist') { c += 2; a += 1; }
+    else if (ans.q1 === 'mid')        { c += 2; v += 1; }
+    else if (ans.q1 === 'international') { v += 2; c += 1; }
+
+    if (ans.q2 === 'meetings')    { c += 2; a += 2; }
+    else if (ans.q2 === 'presenting') { a += 2; c += 1; }
+    else if (ans.q2 === 'heard')      { v += 3; }
+    else if (ans.q2 === 'realtime')   { c += 3; }
+
+    if (ans.q3 === 'smaller')     { a += 3; }
+    else if (ans.q3 === 'translate') { c += 3; }
+    else if (ans.q3 === 'safe')      { c += 2; a += 1; }
+    else if (ans.q3 === 'delivery')  { v += 3; }
+
+    if (ans.q5 === 'influence')   { a += 2; }
+    else if (ans.q5 === 'career')    { a += 2; }
+    else if (ans.q5 === 'confidence') { c += 2; v += 1; }
+    else if (ans.q5 === 'results')   { a += 2; }
+
+    if (ans.q6 === 'lead-room')   { a += 2; }
+    else if (ans.q6 === 'present')   { a += 1; c += 1; }
+    else if (ans.q6 === 'understood') { v += 3; }
+    else if (ans.q6 === 'express')   { c += 2; }
+
+    const total = c + v + a || 1;
+    return { c: Math.round(c / total * 100), v: Math.round(v / total * 100), a: Math.round(a / total * 100) };
+  }
+
+  function getPrimary(s) {
+    if (s.a >= s.c && s.a >= s.v) return 'authority';
+    if (s.v >= s.c && s.v >= s.a) return 'voice';
+    return 'clarity';
+  }
+
+  function getMirror() {
+    const lines = [];
+    const map = {
+      q2: {
+        meetings:   'Your biggest challenge is holding your position in meetings — especially with senior or international stakeholders.',
+        presenting: 'Presenting is where the gap is most costly — you play it safe when the room most needs your full expertise.',
+        heard:      'Your core challenge is delivery: being understood clearly, without friction, the first time you speak.',
+        realtime:   'Real-time responses under pressure are where your English lets you down most consistently.'
+      },
+      q3: {
+        smaller:  'You know you sound less capable than you are. That gap between your expertise and how it lands is exactly what the IMPACT Framework closes.',
+        translate:'You are running a translation process in the background — and it costs you speed, spontaneity, and authority in the moments that matter.',
+        safe:     'You are editing yourself in real time, delivering perhaps sixty percent of what you actually know. The other forty percent is staying behind.',
+        delivery: 'Something in how your voice lands — rhythm, pacing, clarity — is creating friction you have not yet been able to name or fix.'
+      },
+      q5: {
+        influence:  'This is costing you influence and visibility with the people who make decisions about your career.',
+        career:     'You believe this is affecting how you are being evaluated for progression — and you are very likely right.',
+        confidence: 'The mental load of managing this in every meeting is exhausting. That energy belongs to your actual work.',
+        results:    'You have left business outcomes on the table — deals, relationships, opportunities — because of a gap that is entirely closeable.'
+      }
+    };
+    ['q2','q3','q5'].forEach(q => { if (map[q] && map[q][ans[q]]) lines.push(map[q][ans[q]]); });
+    return lines;
+  }
+
+  function getDoubt() {
+    const reframes = {
+      'too-late':    { q: 'Maybe I am too set in my ways to change this now', a: 'Adults who already know a language do not learn differently — they apply differently. The structural patterns in the IMPACT Framework are designed for professionals with deep existing knowledge. The brain does not need to build from scratch. It needs a better system for deployment. That is a completely different process, and it happens faster than most people expect.' },
+      'tried-failed':{ q: 'I have tried things before and they did not work — what makes this different?', a: 'The tools that failed were designed for learners. You are not a learner. You are a proficient professional missing a performance system — not a content library. A vocabulary app cannot give you the structural confidence to hold your argument in a senior negotiation. The IMPACT Framework addresses an entirely different problem, which is why different results follow.' },
+      'no-time':     { q: 'I do not have time to commit to this', a: 'Most clients notice a real shift within four to six weeks, with less than two hours of work per week. The courses are self-paced and built entirely around real professional scenarios, so every session is immediately applicable to your actual role. You are not adding work. You are making the work you already do significantly less effortful.' },
+      'really-me':   { q: 'Maybe I am overstating how much this gap is costing me', a: 'If you have read this far and answered these questions with recognition — the gap is real. The fact that you have learned to manage around it does not mean it is not costing you. It means you are skilled at masking a limitation that is still limiting you. The professionals who benefit most from this work are exactly the ones who have been managing longest — because the gap between their actual capability and how they come across is the widest.' }
+    };
+    return reframes[ans.q8] || null;
+  }
+
+  function getUrgency() {
+    const map = {
+      soon:     'You mentioned something important in the next four to eight weeks. That is enough time to make a real difference — if you start now.',
+      'mid-term':'You have time to build properly. Starting now means the framework will be fully internalised before the moment that matters most.',
+      ongoing:  'The gap is costing you something in every week. Every week you delay is another set of meetings where you are performing below your actual capability.',
+      'no-event':'You already know it is time. The only question is how much longer you let the gap cost you before you close it.'
+    };
+    return map[ans.q7] || '';
+  }
+
+  function showResult() {
+    const s = score();
+    const primary = getPrimary(s);
+    const mirror = getMirror();
+    const doubt = getDoubt();
+    const urgency = getUrgency();
+
+    const courses = {
+      clarity: {
+        name: 'Clarity', level: 'Level 01', price: '&euro;197 &middot; Self-paced &middot; Immediate access',
+        badge: 'badge-clarity',
+        tagline: 'Say what you mean, clearly and without overthinking',
+        why: 'Based on your answers, the gap you are experiencing is structural — you know what you want to say, and the real-time system for getting it out precisely under pressure is not yet in place. Clarity gives you the sentence-level tools and communication frameworks that make this reliable, so what comes out matches what you thought, in the moment, every time.',
+        url: 'https://englishcoach.systeme.io/courses'
+      },
+      voice: {
+        name: 'Professional Voice', level: 'Level 02', price: '&euro;397 &middot; Self-paced &middot; Immediate access',
+        badge: 'badge-voice',
+        tagline: 'Sound clear, natural, and confident so people understand you the first time',
+        why: 'Based on your answers, the core issue is delivery — how your voice lands with a listener, not what you are saying. This is not about accent. It is about pacing, stress patterns, rhythm, and the specific delivery elements that determine whether a room follows you easily or has to work to keep up. Professional Voice addresses this directly across eight focused modules.',
+        url: 'https://englishcoach.systeme.io/courses'
+      },
+      authority: {
+        name: 'Authority', level: 'Level 03', price: '&euro;997 &middot; Self-paced &middot; Immediate access',
+        badge: 'badge-authority',
+        tagline: 'Lead conversations, express ideas with precision, and be taken seriously at your level',
+        why: 'Based on your answers, the gap you are experiencing is a leadership language gap. You are already operating at a senior level. What is missing is the precise language architecture to perform at that level in English: the frameworks for leading a room, holding your position under pressure, and being heard the way your expertise deserves. Authority is built for exactly this.',
+        url: 'https://englishcoach.systeme.io/courses'
+      }
+    };
+
+    const others = ['clarity','voice','authority'].filter(k => k !== primary);
+    const pc = courses[primary];
+
+    let html = '';
+    html += `<div class="res-eyebrow">Your results</div>`;
+    html += `<div class="res-title">Your English is not the problem.<br>Your performance system is.</div>`;
+    html += `<div class="res-sub">Here is what your answers reveal — and the precise programme that addresses it.</div>`;
+
+    if (mirror.length) {
+      html += `<div class="mirror"><div class="mirror-label">What your answers reveal</div>`;
+      mirror.forEach(m => { html += `<div class="mirror-item">${m}</div>`; });
+      html += `</div>`;
+    }
+
+    html += `<div class="rec-label">Your recommended programme</div>`;
+    html += `<div class="course-card primary">
+      <div class="card-badges"><span class="badge badge-rec">Recommended for you</span><span class="badge ${pc.badge}">${pc.level}</span></div>
+      <div class="card-name">${pc.name}</div>
+      <div class="card-price">${pc.price}</div>
+      <div class="card-why">${pc.why}</div>
+      <a href="${pc.url}" class="card-cta" target="_blank">Enrol in ${pc.name}</a>
+    </div>`;
+
+    if (doubt) {
+      html += `<div class="doubt-box">
+        <div class="doubt-label">You said</div>
+        <div class="doubt-q">"${doubt.q}"</div>
+        <div class="doubt-a">${doubt.a}</div>
+      </div>`;
+    }
+
+    if (urgency) {
+      html += `<div class="urgency-line">${urgency}</div>`;
+    }
+
+    html += `<div class="rec-label" style="margin-top:1.25rem">You may also consider</div>`;
+    others.forEach(key => {
+      const oc = courses[key];
+      html += `<div class="course-card">
+        <div class="card-badges"><span class="badge ${oc.badge}">${oc.level}</span></div>
+        <div class="card-name">${oc.name}</div>
+        <div class="card-price">${oc.price}</div>
+        <div class="card-why" style="font-size:13px;color:var(--ink-mid)">${oc.tagline}</div>
+        <a href="${oc.url}" class="card-cta-sec" target="_blank">Learn more</a>
+      </div>`;
+    });
+
+    html += `<div class="clarity-cta">
+      <div class="clarity-cta-title">Not sure which programme is right for you?</div>
+      <div class="clarity-cta-sub">In 30 minutes, Maria will look at exactly where your English breaks down and tell you precisely what to work on first. No sales pressure. Just clarity.</div>
+      <a href="https://tidycal.com/englishcoach/claritycall" class="clarity-cta-btn" target="_blank">Book a free Clarity Call with Maria</a>
+    </div>`;
+
+    document.getElementById('s-result').innerHTML = html;
+    goTo('result');
+  }
+</script>
+</body>
+</html>
